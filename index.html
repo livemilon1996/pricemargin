@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dubai-to-BD Profit Margin &amp; Loss Guard System</title>
-  <meta name="theme-color" content="#059669">
+  <title>Kohnora Ops — Margin, Orders, Digital Card &amp; P&amp;L</title>
+  <meta name="theme-color" content="#064e3b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="MarginGuard">
+  <meta name="apple-mobile-web-app-title" content="Kohnora Ops">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Cpath d='M256 92L124 148v96c0 92 56 176 132 204 76-28 132-112 132-204v-96L256 92z' fill='%23ecfdf5'/%3E%3Cpath d='M214 258l30 30 62-68' fill='none' stroke='%23059669' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23064e3b'/%3E%3Cpath d='M160 144h56v224h-56V144zm56 108l96-108h68L268 264l112 104h-68l-96-96v-20z' fill='%23d4af37'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,247 +23,572 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
-  <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto px-4 py-5 sm:px-6 lg:px-8">
     <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-      <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-2">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-          <span>Loss Guard System</span>
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-emerald-900 flex items-center justify-center shrink-0 shadow-sm border border-amber-400/40">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+            <path d="M16 14h10v36H16V14z" fill="#ffffff"/>
+            <path d="M26 32l14-14h10L34 34l16 14H40L26 36v-4z" fill="#d4af37"/>
+          </svg>
         </div>
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Dubai-to-BD Profit Margin Calculator</h1>
-        <p class="text-sm text-slate-600 mt-0.5">Pre-order product-er landed cost, profit margin, ar 30% advance hisheb koro.</p>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">KOHNORA Ops</h1>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Direct from Dubai</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">Margin, Orders, Digital Card, Batch Shopping &amp; Accounts</p>
+        </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+      <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+        <button id="btn-backup-json" type="button" title="Download full data backup"
+          class="inline-flex items-center gap-1 px-2.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold rounded-xl shadow-sm transition">
+          <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i>
+          <span>Backup</span>
+        </button>
+        <label for="in-restore-json" title="Restore data from backup"
+          class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold rounded-xl shadow-sm transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>Restore</span>
+          <input id="in-restore-json" type="file" accept=".json,application/json" class="hidden">
+        </label>
         <button id="btn-install-app" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-sm transition">
+          class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold rounded-xl shadow-sm transition">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span>Install App</span>
         </button>
-        <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2 shadow-sm">
+        <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-sm">
           <span class="text-xs font-medium text-slate-500">1 AED =</span>
           <input id="global-fx" type="number" step="0.1" min="25" max="45" value="34.0"
-            class="w-16 text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center tabular focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            class="w-14 text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-lg px-1.5 py-1 text-center tabular focus:outline-none focus:ring-2 focus:ring-emerald-500">
           <span class="text-xs font-medium text-slate-500">BDT</span>
         </div>
       </div>
     </header>
 
-    <!-- Mode Switcher -->
-    <div class="inline-flex p-1 bg-slate-200/70 rounded-xl mb-5" role="tablist">
-      <button id="tab-forward" type="button" role="tab" aria-selected="true"
-        class="px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
-        Target Margin Diye Dam Ber Koro
+    <!-- Primary App Navigation -->
+    <nav class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 p-1.5 bg-slate-200/80 rounded-2xl mb-6" aria-label="Main sections">
+      <button id="nav-margin" type="button"
+        class="sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-slate-900 shadow-sm transition inline-flex items-center justify-center gap-1.5">
+        <i data-lucide="calculator" class="w-4 h-4"></i>
+        <span>Margin Calculator</span>
       </button>
-      <button id="tab-reverse" type="button" role="tab" aria-selected="false"
-        class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-        Selling Price Diye Loss Check Koro
+      <button id="nav-orders" type="button"
+        class="sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5">
+        <i data-lucide="receipt" class="w-4 h-4"></i>
+        <span>Orders &amp; Digital Card</span>
+        <span id="badge-orders" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-800 tabular">0</span>
       </button>
+      <button id="nav-dubai" type="button"
+        class="sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span>Dubai Shop &amp; Courier</span>
+      </button>
+      <button id="nav-accounts" type="button"
+        class="sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5">
+        <i data-lucide="wallet" class="w-4 h-4"></i>
+        <span>Accounts &amp; P&amp;L</span>
+      </button>
+    </nav>
+
+    <!-- ==================== VIEW 1: MARGIN CALCULATOR ==================== -->
+    <div id="view-margin">
+      <div class="inline-flex p-1 bg-slate-200/70 rounded-xl mb-5" role="tablist">
+        <button id="tab-forward" type="button" role="tab" aria-selected="true"
+          class="px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+          Target Margin Diye Dam Ber Koro
+        </button>
+        <button id="tab-reverse" type="button" role="tab" aria-selected="false"
+          class="px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+          Selling Price Diye Loss Check Koro
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <section class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-semibold text-slate-900">Product &amp; Shipping Details</h2>
+            <button id="btn-reset" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 inline-flex items-center gap-1">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="in-name" class="block text-xs font-medium text-slate-600 mb-1">Product Nam</label>
+              <input id="in-name" type="text" placeholder="e.g. Lattafa Khamrah 100ml" value="Lattafa Khamrah 100ml"
+                class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="in-aed" class="block text-xs font-medium text-slate-600 mb-1">Dubai Purchase Price (AED)</label>
+                <input id="in-aed" type="number" min="0" step="1" value="65"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label for="in-weight" class="block text-xs font-medium text-slate-600 mb-1">Ojon with Box (Grams)</label>
+                <input id="in-weight" type="number" min="0" step="50" value="450"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <p class="text-[11px] text-slate-400 mt-1">Box shoho 50-100g extra dhoro</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="in-cargo" class="block text-xs font-medium text-slate-600 mb-1">Cargo Rate (AED/kg)</label>
+                <input id="in-cargo" type="number" min="0" step="1" value="30"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label for="in-pack" class="block text-xs font-medium text-slate-600 mb-1">Packaging (BDT)</label>
+                <input id="in-pack" type="number" min="0" step="10" value="50"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label for="in-adv-pct" class="block text-xs font-medium text-slate-600 mb-1">Advance (%)</label>
+                <input id="in-adv-pct" type="number" min="0" max="100" step="5" value="30"
+                  class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+            </div>
+            <div id="wrap-forward" class="pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-1">
+                <label for="in-margin" class="text-xs font-semibold text-slate-700">Target Profit Margin (%)</label>
+                <span id="lbl-margin" class="text-sm font-bold text-emerald-700 tabular">35%</span>
+              </div>
+              <input id="in-margin" type="range" min="5" max="100" step="5" value="35"
+                class="w-full accent-emerald-700 cursor-pointer">
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>5% (Low)</span><span>35% (Recommended)</span><span>100%</span>
+              </div>
+            </div>
+            <div id="wrap-reverse" class="hidden pt-2 border-t border-slate-100">
+              <label for="in-target-sell" class="block text-xs font-semibold text-slate-700 mb-1">Customer-ke Joto Dam Bolbe (BDT)</label>
+              <input id="in-target-sell" type="number" min="0" step="50" value="3500"
+                class="w-full px-3.5 py-2.5 text-base font-bold tabular bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 flex flex-col gap-4">
+          <div id="guard-banner" class="rounded-2xl p-4 border flex items-start gap-3 bg-emerald-50 border-emerald-200 text-emerald-900">
+            <i id="guard-icon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <div>
+              <div id="guard-title" class="text-sm font-bold">Safe Margin — No Loss Risk</div>
+              <div id="guard-desc" class="text-xs mt-0.5 opacity-90">Cost cover kore bhalo profit thakche.</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between">
+            <div>
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                  <div class="text-xs font-medium text-slate-500">Selling Price</div>
+                  <div id="out-sell" class="text-2xl font-bold text-slate-900 tabular mt-1">3,670 ৳</div>
+                </div>
+                <div class="bg-emerald-50/60 rounded-xl p-3.5 border border-emerald-100">
+                  <div class="text-xs font-medium text-emerald-700">Net Profit</div>
+                  <div id="out-profit" class="text-2xl font-bold text-emerald-700 tabular mt-1">+951 ৳</div>
+                  <div id="out-margin-pct" class="text-[11px] font-medium text-emerald-700 mt-0.5 tabular">35.0% markup</div>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm border-t border-slate-100 pt-3 mb-4">
+                <div class="flex justify-between text-slate-600">
+                  <span>Product Cost (<span id="bk-aed">65</span> AED)</span>
+                  <span id="bk-prod" class="font-medium text-slate-900 tabular">2,210 ৳</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Dubai Cargo (<span id="bk-wt">0.45</span> kg)</span>
+                  <span id="bk-cargo" class="font-medium text-slate-900 tabular">459 ৳</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Packaging &amp; Misc</span>
+                  <span id="bk-pack" class="font-medium text-slate-900 tabular">50 ৳</span>
+                </div>
+                <div class="flex justify-between font-semibold text-slate-900 pt-2 border-t border-slate-100">
+                  <span>Break-even Cost (Minimum)</span>
+                  <span id="bk-total" class="tabular">2,719 ৳</span>
+                </div>
+              </div>
+              <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 mb-4">
+                <div class="text-xs font-semibold text-indigo-900 mb-2">Customer Payment Breakdown</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span class="text-indigo-700 block">Advance (<span id="lbl-adv-pct">30</span>%)</span>
+                    <span id="out-adv" class="text-base font-bold text-indigo-950 tabular">1,100 ৳</span>
+                  </div>
+                  <div>
+                    <span class="text-indigo-700 block">COD (+ Local Courier)</span>
+                    <span id="out-cod" class="text-base font-bold text-indigo-950 tabular">2,570 ৳</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-save" type="button"
+                class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold rounded-xl transition inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Save to My Product List</span>
+              </button>
+              <button id="btn-copy-quote" type="button"
+                class="py-2.5 px-3 bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold rounded-xl transition inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+                <span>Copy Quote Msg</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Saved Product Margin List -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Amar Product Margin List</h2>
+            <p class="text-xs text-slate-500">Saved items browser-e thakbe; click kore edit korte parbe.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-export" type="button"
+              class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+            </button>
+            <button id="btn-clear-all" type="button"
+              class="px-3 py-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition">
+              Clear All
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="text-[11px] text-slate-500">Saved Items</div>
+            <div id="sum-count" class="text-lg font-bold text-slate-900 tabular">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+            <div class="text-[11px] text-slate-500">Total Weight</div>
+            <div id="sum-weight" class="text-lg font-bold text-slate-900 tabular">0.00 kg</div>
+          </div>
+          <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
+            <div class="text-[11px] text-emerald-700">Total Net Profit</div>
+            <div id="sum-profit" class="text-lg font-bold text-emerald-700 tabular">0 ৳</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                <th class="py-2.5 pr-3">Product</th>
+                <th class="py-2.5 px-3">AED / Wt</th>
+                <th class="py-2.5 px-3">Cost (৳)</th>
+                <th class="py-2.5 px-3">Sell (৳)</th>
+                <th class="py-2.5 px-3">Profit (৳)</th>
+                <th class="py-2.5 pl-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="saved-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="hidden text-center py-8 text-sm text-slate-400">
+          Kono product save kora nei. Upore hisheb kore "Save Product" e click koro.
+        </div>
+      </section>
     </div>
 
-    <!-- Main Calculator Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-      <!-- Left: Inputs -->
-      <section class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+    <!-- ==================== VIEW 2: ORDERS & DIGITAL CARD ==================== -->
+    <div id="view-orders" class="hidden space-y-6">
+      <details class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <summary class="cursor-pointer text-xs font-semibold text-slate-700 flex items-center justify-between">
+          <span>Digital Card &amp; Auto-Msg Business Info (Page Name, bKash, WhatsApp)</span>
+          <span class="text-emerald-700">Edit Info</span>
+        </summary>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-slate-100">
+          <div>
+            <label for="cfg-brand" class="block text-[11px] font-medium text-slate-500 mb-1">Brand Name</label>
+            <input id="cfg-brand" type="text" value="KOHNORA"
+              class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg">
+          </div>
+          <div>
+            <label for="cfg-bkash" class="block text-[11px] font-medium text-slate-500 mb-1">bKash Personal/Merchant</label>
+            <input id="cfg-bkash" type="text" placeholder="017XXXXXXXX" value="017XXXXXXXX"
+              class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg">
+          </div>
+          <div>
+            <label for="cfg-wa" class="block text-[11px] font-medium text-slate-500 mb-1">WhatsApp / Contact</label>
+            <input id="cfg-wa" type="text" placeholder="+971 5X XXX XXXX" value="+971 5X XXX XXXX"
+              class="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg">
+          </div>
+        </div>
+      </details>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] text-slate-500">Total Orders</div>
+          <div id="ord-kpi-count" class="text-xl font-bold text-slate-900 tabular mt-0.5">0</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] text-slate-500">Pending Verify</div>
+          <div id="ord-kpi-pending" class="text-xl font-bold text-amber-600 tabular mt-0.5">0</div>
+        </div>
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] text-emerald-700">Advance Collected</div>
+          <div id="ord-kpi-adv" class="text-xl font-bold text-emerald-800 tabular mt-0.5">0 ৳</div>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="text-[11px] text-indigo-700">COD Remaining</div>
+          <div id="ord-kpi-cod" class="text-xl font-bold text-indigo-900 tabular mt-0.5">0 ৳</div>
+        </div>
+      </div>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <h2 class="text-base font-semibold text-slate-900">Notun Customer Order Entry</h2>
+          <select id="ord-pick-saved" class="text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">
+            <option value="">-- Saved Product theke Auto-Fill Koro --</option>
+          </select>
+        </div>
+
+        <form id="order-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="ord-cust" class="block text-xs font-medium text-slate-600 mb-1">Customer Name *</label>
+              <input id="ord-cust" type="text" required placeholder="e.g. Tanvir Ahmed"
+                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-phone" class="block text-xs font-medium text-slate-600 mb-1">Phone Number *</label>
+              <input id="ord-phone" type="tel" required placeholder="01XXXXXXXXX"
+                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl tabular">
+            </div>
+            <div>
+              <label for="ord-addr" class="block text-xs font-medium text-slate-600 mb-1">Delivery Address *</label>
+              <input id="ord-addr" type="text" required placeholder="House, Road, Area, City"
+                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="sm:col-span-2">
+              <label for="ord-prod" class="block text-xs font-medium text-slate-600 mb-1">Product Name *</label>
+              <input id="ord-prod" type="text" required placeholder="Any Dubai product name"
+                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-aed" class="block text-xs font-medium text-slate-600 mb-1">Dubai Cost (AED)</label>
+              <input id="ord-aed" type="number" min="0" step="1" value="65"
+                class="w-full px-3 py-2 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-sell" class="block text-xs font-medium text-slate-600 mb-1">Selling Price (BDT) *</label>
+              <input id="ord-sell" type="number" min="0" step="10" required value="3670"
+                class="w-full px-3 py-2 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <label for="ord-adv" class="block text-xs font-medium text-slate-600 mb-1">30% Advance Paid (BDT)</label>
+              <input id="ord-adv" type="number" min="0" step="10" value="1100"
+                class="w-full px-3 py-2 text-sm font-semibold tabular bg-emerald-50/50 border border-emerald-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-trx" class="block text-xs font-medium text-slate-600 mb-1">bKash TrxID</label>
+              <input id="ord-trx" type="text" placeholder="e.g. BL74K9X2"
+                class="w-full px-3 py-2 text-sm uppercase bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-last4" class="block text-xs font-medium text-slate-600 mb-1">Sender Last 4 Digits</label>
+              <input id="ord-last4" type="text" maxlength="4" placeholder="e.g. 4829"
+                class="w-full px-3 py-2 text-sm tabular bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+              <label for="ord-status" class="block text-xs font-medium text-slate-600 mb-1">Order Status</label>
+              <select id="ord-status" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="Pending Verify">Pending Verify (bKash Check)</option>
+                <option value="Confirmed">Confirmed (Ready to Buy)</option>
+                <option value="Bought in Dubai">Bought in Dubai</option>
+                <option value="In Cargo">In Cargo (Sent to BD)</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit"
+              class="px-5 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold rounded-xl transition inline-flex items-center gap-2">
+              <i data-lucide="check-square" class="w-4 h-4"></i>
+              <span>Add Order &amp; Generate Card</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-base font-semibold text-slate-900">Product &amp; Shipping Details</h2>
-          <button id="btn-reset" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 inline-flex items-center gap-1">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
-          </button>
+          <h2 class="text-base font-semibold text-slate-900">Customer Orders</h2>
+          <span class="text-xs text-slate-500">Verify TrxID · Copy Advance Msg · Download Card</span>
         </div>
-
-        <div class="space-y-4">
-          <div>
-            <label for="in-name" class="block text-xs font-medium text-slate-600 mb-1">Product Nam</label>
-            <input id="in-name" type="text" placeholder="e.g. Lattafa Khamrah 100ml" value="Lattafa Khamrah 100ml"
-              class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="in-aed" class="block text-xs font-medium text-slate-600 mb-1">Dubai Purchase Price (AED)</label>
-              <input id="in-aed" type="number" min="0" step="1" value="65"
-                class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
-            <div>
-              <label for="in-weight" class="block text-xs font-medium text-slate-600 mb-1">Ojon with Box (Grams)</label>
-              <input id="in-weight" type="number" min="0" step="50" value="450"
-                class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <p class="text-[11px] text-slate-400 mt-1">Box shoho 50-100g extra dhoro</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="in-cargo" class="block text-xs font-medium text-slate-600 mb-1">Cargo Rate (AED/kg)</label>
-              <input id="in-cargo" type="number" min="0" step="1" value="30"
-                class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
-            <div>
-              <label for="in-pack" class="block text-xs font-medium text-slate-600 mb-1">Packaging (BDT)</label>
-              <input id="in-pack" type="number" min="0" step="10" value="50"
-                class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
-            <div>
-              <label for="in-adv-pct" class="block text-xs font-medium text-slate-600 mb-1">Advance (%)</label>
-              <input id="in-adv-pct" type="number" min="0" max="100" step="5" value="30"
-                class="w-full px-3.5 py-2.5 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            </div>
-          </div>
-
-          <!-- Dynamic Mode Input -->
-          <div id="wrap-forward" class="pt-2 border-t border-slate-100">
-            <div class="flex items-center justify-between mb-1">
-              <label for="in-margin" class="text-xs font-semibold text-slate-700">Target Profit Margin (%)</label>
-              <span id="lbl-margin" class="text-sm font-bold text-emerald-700 tabular">35%</span>
-            </div>
-            <input id="in-margin" type="range" min="5" max="100" step="5" value="35"
-              class="w-full accent-emerald-600 cursor-pointer">
-            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-              <span>5% (Low)</span>
-              <span>35% (Recommended)</span>
-              <span>100%</span>
-            </div>
-          </div>
-
-          <div id="wrap-reverse" class="hidden pt-2 border-t border-slate-100">
-            <label for="in-target-sell" class="block text-xs font-semibold text-slate-700 mb-1">
-              Customer-ke Joto Dam Bolbe (BDT)
-            </label>
-            <input id="in-target-sell" type="number" min="0" step="50" value="3500"
-              class="w-full px-3.5 py-2.5 text-base font-bold tabular bg-emerald-50/50 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                <th class="py-2.5 pr-3">Order / Customer</th>
+                <th class="py-2.5 px-3">Product</th>
+                <th class="py-2.5 px-3">Adv / COD</th>
+                <th class="py-2.5 px-3">TrxID</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 pl-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
-      </section>
-
-      <!-- Right: Live Results & Loss Guard -->
-      <section class="lg:col-span-5 flex flex-col gap-4">
-        <!-- Loss Guard Alert -->
-        <div id="guard-banner" class="rounded-2xl p-4 border flex items-start gap-3 bg-emerald-50 border-emerald-200 text-emerald-900">
-          <i id="guard-icon" data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
-          <div>
-            <div id="guard-title" class="text-sm font-bold">Safe Margin — No Loss Risk</div>
-            <div id="guard-desc" class="text-xs mt-0.5 opacity-90">Cost cover kore bhalo profit thakche.</div>
-          </div>
-        </div>
-
-        <!-- Result Card -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between">
-          <div>
-            <div class="grid grid-cols-2 gap-3 mb-4">
-              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
-                <div class="text-xs font-medium text-slate-500">Selling Price</div>
-                <div id="out-sell" class="text-2xl font-bold text-slate-900 tabular mt-1">3,670 ৳</div>
-              </div>
-              <div class="bg-emerald-50/60 rounded-xl p-3.5 border border-emerald-100">
-                <div class="text-xs font-medium text-emerald-700">Net Profit</div>
-                <div id="out-profit" class="text-2xl font-bold text-emerald-700 tabular mt-1">+951 ৳</div>
-                <div id="out-margin-pct" class="text-[11px] font-medium text-emerald-700 mt-0.5 tabular">35.0% markup</div>
-              </div>
-            </div>
-
-            <!-- Cost Breakdown -->
-            <div class="space-y-2 text-sm border-t border-slate-100 pt-3 mb-4">
-              <div class="flex justify-between text-slate-600">
-                <span>Product Cost (<span id="bk-aed">65</span> AED)</span>
-                <span id="bk-prod" class="font-medium text-slate-900 tabular">2,210 ৳</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Dubai Cargo (<span id="bk-wt">0.45</span> kg)</span>
-                <span id="bk-cargo" class="font-medium text-slate-900 tabular">459 ৳</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Packaging &amp; Misc</span>
-                <span id="bk-pack" class="font-medium text-slate-900 tabular">50 ৳</span>
-              </div>
-              <div class="flex justify-between font-semibold text-slate-900 pt-2 border-t border-slate-100">
-                <span>Break-even Cost (Minimum)</span>
-                <span id="bk-total" class="tabular">2,719 ৳</span>
-              </div>
-            </div>
-
-            <!-- Payment Split -->
-            <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5 mb-4">
-              <div class="text-xs font-semibold text-indigo-900 mb-2">Customer Payment Breakdown</div>
-              <div class="grid grid-cols-2 gap-2 text-xs">
-                <div>
-                  <span class="text-indigo-700 block">Advance (<span id="lbl-adv-pct">30</span>%)</span>
-                  <span id="out-adv" class="text-base font-bold text-indigo-950 tabular">1,100 ৳</span>
-                </div>
-                <div>
-                  <span class="text-indigo-700 block">COD (+ Local Courier)</span>
-                  <span id="out-cod" class="text-base font-bold text-indigo-950 tabular">2,570 ৳</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button id="btn-save" type="button"
-            class="w-full py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold rounded-xl transition inline-flex items-center justify-center gap-2">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Save to My Product List</span>
-          </button>
+        <div id="orders-empty" class="hidden text-center py-8 text-sm text-slate-400">
+          Ekhono kono customer order entry kora hoyni.
         </div>
       </section>
     </div>
 
-    <!-- Saved Product Margin List -->
-    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-base font-semibold text-slate-900">Amar Product Margin List</h2>
-          <p class="text-xs text-slate-500">Saved items browser-e thakbe; click kore edit korte parbe.</p>
+    <!-- ==================== VIEW 3: DUBAI SHOPPING & COURIER ==================== -->
+    <div id="view-dubai" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Dubai Batch Shopping List</h2>
+            <p class="text-xs text-slate-500">Shudhu "Confirmed" orders — Deira/Noon theke kinar checklist</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] text-slate-500 block">Total Budget</span>
+            <span id="shop-total-aed" class="text-base font-bold text-emerald-800 tabular">0 AED</span>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-export" type="button"
-            class="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition inline-flex items-center gap-1.5">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+        <div id="shop-list" class="space-y-2.5"></div>
+        <div id="shop-empty" class="hidden text-center py-8 text-sm text-slate-400">
+          Kono Confirmed order baki nei (shob kena hoye geche ba pending verify).
+        </div>
+      </section>
+
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">BD Partner Courier List</h2>
+            <p class="text-xs text-slate-500">Steadfast / Pathao / RedX booking-er jonno ready text</p>
+          </div>
+          <button id="btn-copy-courier" type="button"
+            class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy All
           </button>
-          <button id="btn-clear-all" type="button"
-            class="px-3 py-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition">
-            Clear All
-          </button>
+        </div>
+        <textarea id="courier-text" rows="10" readonly
+          class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none"></textarea>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 4: ACCOUNTS & P&L LEDGER ==================== -->
+    <div id="view-accounts" class="hidden space-y-6">
+      <!-- Live P&L Overview -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] text-slate-500">Total Sales (Orders)</div>
+          <div id="acc-sales" class="text-xl font-bold text-slate-900 tabular mt-1">0 ৳</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] text-slate-500">Buying + Cargo + Expense</div>
+          <div id="acc-cost" class="text-xl font-bold text-rose-700 tabular mt-1">0 ৳</div>
+        </div>
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] text-emerald-700">Net Profit / Loss</div>
+          <div id="acc-net" class="text-xl font-bold text-emerald-800 tabular mt-1">0 ৳</div>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 shadow-sm">
+          <div class="text-[11px] text-indigo-700">Cash in Hand (Collected)</div>
+          <div id="acc-cash" class="text-xl font-bold text-indigo-900 tabular mt-1">0 ৳</div>
         </div>
       </div>
 
-      <!-- Summary Strip -->
-      <div class="grid grid-cols-3 gap-3 mb-4">
-        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-          <div class="text-[11px] text-slate-500">Saved Items</div>
-          <div id="sum-count" class="text-lg font-bold text-slate-900 tabular">0</div>
-        </div>
-        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-          <div class="text-[11px] text-slate-500">Total Weight</div>
-          <div id="sum-weight" class="text-lg font-bold text-slate-900 tabular">0.00 kg</div>
-        </div>
-        <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
-          <div class="text-[11px] text-emerald-700">Total Net Profit</div>
-          <div id="sum-profit" class="text-lg font-bold text-emerald-700 tabular">0 ৳</div>
-        </div>
-      </div>
+      <!-- Add Expense / Buying / Cargo / Extra Income Entry -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-base font-semibold text-slate-900 mb-1">Buying, Cargo &amp; Expense Ledger Entry</h2>
+        <p class="text-xs text-slate-500 mb-4">Actual Dubai buying, cargo bill, packaging, ba return loss ekhane add koro jate real profit-loss hisheb thake.</p>
+        <form id="ledger-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-4">
+            <label for="led-desc" class="block text-xs font-medium text-slate-600 mb-1">Bishoy / Description *</label>
+            <input id="led-desc" type="text" required placeholder="e.g. Batch 1 Cargo 3kg / Deira Purchase"
+              class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+          <div class="sm:col-span-3">
+            <label for="led-cat" class="block text-xs font-medium text-slate-600 mb-1">Category</label>
+            <select id="led-cat" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="Buying">Dubai Buying (-)</option>
+              <option value="Cargo">Cargo / Shipping (-)</option>
+              <option value="Expense">Packaging / Ads / Misc (-)</option>
+              <option value="ReturnLoss">Return / Damage Loss (-)</option>
+              <option value="ExtraSale">Extra Cash Sale (+)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="led-curr" class="block text-xs font-medium text-slate-600 mb-1">Currency</label>
+            <select id="led-curr" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+              <option value="AED">AED</option>
+              <option value="BDT">BDT (৳)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="led-amt" class="block text-xs font-medium text-slate-600 mb-1">Amount *</label>
+            <input id="led-amt" type="number" min="0" step="0.5" required placeholder="100"
+              class="w-full px-3 py-2 text-sm font-semibold tabular bg-slate-50 border border-slate-200 rounded-xl">
+          </div>
+          <div class="sm:col-span-1">
+            <button type="submit"
+              class="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold rounded-xl transition">
+              Add
+            </button>
+          </div>
+        </form>
+      </section>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
-              <th class="py-2.5 pr-3">Product</th>
-              <th class="py-2.5 px-3">AED / Wt</th>
-              <th class="py-2.5 px-3">Cost (৳)</th>
-              <th class="py-2.5 px-3">Sell (৳)</th>
-              <th class="py-2.5 px-3">Profit (৳)</th>
-              <th class="py-2.5 pl-3 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody id="saved-tbody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-      <div id="empty-state" class="hidden text-center py-8 text-sm text-slate-400">
-        Kono product save kora nei. Upore hisheb kore "Save to My Product List" e click koro.
-      </div>
-    </section>
+      <!-- Ledger Table -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-semibold text-slate-900">Transaction History</h2>
+          <span class="text-xs text-slate-500">Auto-calculated using 1 AED = <span id="acc-fx-lbl">34.0</span> BDT</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                <th class="py-2.5 pr-3">Date / Description</th>
+                <th class="py-2.5 px-3">Category</th>
+                <th class="py-2.5 px-3">Original</th>
+                <th class="py-2.5 px-3">BDT Impact</th>
+                <th class="py-2.5 pl-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="ledger-empty" class="hidden text-center py-8 text-sm text-slate-400">
+          Kono manual buying/cargo/expense entry nei. Upore add koro.
+        </div>
+      </section>
+    </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-4 right-4 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="toast" class="fixed bottom-4 right-4 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- Digital Order Card Modal -->
+    <div id="card-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Kohnora Digital Order Card</h3>
+          <button id="btn-close-card" type="button" class="text-slate-500 hover:text-slate-800 text-xs font-semibold px-2 py-1">Close</button>
+        </div>
+        <div class="bg-slate-100 rounded-xl p-2 flex justify-center mb-4 overflow-hidden">
+          <canvas id="card-canvas" width="900" height="560" class="w-full h-auto rounded-lg shadow-sm"></canvas>
+        </div>
+        <button id="btn-download-card" type="button"
+          class="w-full py-2.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-semibold rounded-xl transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download PNG (Send on WhatsApp/FB)</span>
+        </button>
+      </div>
+    </div>
 
     <!-- Install Guide Modal -->
     <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -274,7 +599,7 @@
         </div>
         <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
           <p class="bg-emerald-50 text-emerald-900 p-3 rounded-xl border border-emerald-100">
-            <strong>Step 1 (Free Hosting):</strong> Sathe deya <code class="font-semibold">dubai_bd_margin_pwa.zip</code> extract kore <strong>app.netlify.com/drop</strong> (ba GitHub Pages)-e drag-and-drop korlei ekta free HTTPS link pabe.
+            <strong>Step 1 (Free Hosting):</strong> Sathe deya <code class="font-semibold">dubai_bd_margin_pwa.zip</code> extract kore GitHub Pages ba <strong>app.netlify.com/drop</strong>-e upload korlei ekta free HTTPS link pabe.
           </p>
           <p><strong>Android (Chrome):</strong> Oi link open kore upore 3-dot menu theke <strong>"Install app"</strong> ba <strong>"Add to Home screen"</strong> chapo.</p>
           <p><strong>iPhone (Safari):</strong> Link open kore niche <strong>Share</strong> icon theke <strong>"Add to Home Screen"</strong> select koro.</p>
@@ -285,8 +610,15 @@
 
   <script>
     const STORAGE_KEY = 'dubai_bd_margin_items_v1';
+    const ORDERS_KEY = 'kohnora_orders_v1';
+    const CONFIG_KEY = 'kohnora_brand_cfg_v1';
+    const LEDGER_KEY = 'kohnora_ledger_v1';
+
     let mode = 'forward';
     let savedItems = [];
+    let orders = [];
+    let ledger = [];
+    let brandCfg = { brand: 'KOHNORA', bkash: '017XXXXXXXX', wa: '+971 5X XXX XXXX' };
 
     const DEFAULT_ITEMS = [
       { id: 'ex1', name: 'Lattafa Khamrah 100ml', aed: 65, weight: 450, cargo: 30, pack: 50, fx: 34.0, cost: 2719, sell: 3670, profit: 951, marginPct: 35 },
@@ -295,6 +627,15 @@
 
     const els = {
       fx: document.getElementById('global-fx'),
+      navMargin: document.getElementById('nav-margin'),
+      navOrders: document.getElementById('nav-orders'),
+      navDubai: document.getElementById('nav-dubai'),
+      navAccounts: document.getElementById('nav-accounts'),
+      viewMargin: document.getElementById('view-margin'),
+      viewOrders: document.getElementById('view-orders'),
+      viewDubai: document.getElementById('view-dubai'),
+      viewAccounts: document.getElementById('view-accounts'),
+      badgeOrders: document.getElementById('badge-orders'),
       tabForward: document.getElementById('tab-forward'),
       tabReverse: document.getElementById('tab-reverse'),
       wrapForward: document.getElementById('wrap-forward'),
@@ -328,7 +669,46 @@
       sumCount: document.getElementById('sum-count'),
       sumWeight: document.getElementById('sum-weight'),
       sumProfit: document.getElementById('sum-profit'),
-      toast: document.getElementById('toast')
+      toast: document.getElementById('toast'),
+      cfgBrand: document.getElementById('cfg-brand'),
+      cfgBkash: document.getElementById('cfg-bkash'),
+      cfgWa: document.getElementById('cfg-wa'),
+      ordPickSaved: document.getElementById('ord-pick-saved'),
+      orderForm: document.getElementById('order-form'),
+      ordCust: document.getElementById('ord-cust'),
+      ordPhone: document.getElementById('ord-phone'),
+      ordAddr: document.getElementById('ord-addr'),
+      ordProd: document.getElementById('ord-prod'),
+      ordAed: document.getElementById('ord-aed'),
+      ordSell: document.getElementById('ord-sell'),
+      ordAdv: document.getElementById('ord-adv'),
+      ordTrx: document.getElementById('ord-trx'),
+      ordLast4: document.getElementById('ord-last4'),
+      ordStatus: document.getElementById('ord-status'),
+      ordersTbody: document.getElementById('orders-tbody'),
+      ordersEmpty: document.getElementById('orders-empty'),
+      ordKpiCount: document.getElementById('ord-kpi-count'),
+      ordKpiPending: document.getElementById('ord-kpi-pending'),
+      ordKpiAdv: document.getElementById('ord-kpi-adv'),
+      ordKpiCod: document.getElementById('ord-kpi-cod'),
+      shopList: document.getElementById('shop-list'),
+      shopEmpty: document.getElementById('shop-empty'),
+      shopTotalAed: document.getElementById('shop-total-aed'),
+      courierText: document.getElementById('courier-text'),
+      cardModal: document.getElementById('card-modal'),
+      cardCanvas: document.getElementById('card-canvas'),
+      accSales: document.getElementById('acc-sales'),
+      accCost: document.getElementById('acc-cost'),
+      accNet: document.getElementById('acc-net'),
+      accCash: document.getElementById('acc-cash'),
+      accFxLbl: document.getElementById('acc-fx-lbl'),
+      ledgerForm: document.getElementById('ledger-form'),
+      ledDesc: document.getElementById('led-desc'),
+      ledCat: document.getElementById('led-cat'),
+      ledCurr: document.getElementById('led-curr'),
+      ledAmt: document.getElementById('led-amt'),
+      ledgerTbody: document.getElementById('ledger-tbody'),
+      ledgerEmpty: document.getElementById('ledger-empty')
     };
 
     const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -337,26 +717,59 @@
       els.toast.textContent = msg;
       els.toast.classList.remove('opacity-0');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2200);
+      window._toastTimer = setTimeout(() => els.toast.classList.add('opacity-0'), 2300);
     }
 
-    function loadStorage() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
-        }
-      } catch (e) {}
-      return DEFAULT_ITEMS.slice();
+    function copyText(txt, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(toastMsg));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(toastMsg);
+      }
     }
 
-    function saveStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedItems));
-      } catch (e) {}
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
     }
 
+    function loadJson(key, fallback) {
+      try { const raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (e) {}
+      return fallback;
+    }
+
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    // Navigation
+    function switchNav(target) {
+      const views = { margin: els.viewMargin, orders: els.viewOrders, dubai: els.viewDubai, accounts: els.viewAccounts };
+      const btns = { margin: els.navMargin, orders: els.navOrders, dubai: els.navDubai, accounts: els.navAccounts };
+      Object.keys(views).forEach(k => {
+        const active = k === target;
+        views[k].classList.toggle('hidden', !active);
+        btns[k].className = active
+          ? 'sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-slate-900 shadow-sm transition inline-flex items-center justify-center gap-1.5'
+          : 'sm:flex-1 px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5';
+      });
+      if (target === 'dubai') renderDubaiView();
+      if (target === 'accounts') renderAccounts();
+    }
+
+    els.navMargin.addEventListener('click', () => switchNav('margin'));
+    els.navOrders.addEventListener('click', () => switchNav('orders'));
+    els.navDubai.addEventListener('click', () => switchNav('dubai'));
+    els.navAccounts.addEventListener('click', () => switchNav('accounts'));
+
+    // Margin Calculator
     function getCalcState() {
       const fx = Math.max(1, parseFloat(els.fx.value) || 34);
       const aed = Math.max(0, parseFloat(els.aed.value) || 0);
@@ -364,14 +777,11 @@
       const cargo = Math.max(0, parseFloat(els.cargo.value) || 0);
       const pack = Math.max(0, parseFloat(els.pack.value) || 0);
       const advPct = Math.min(100, Math.max(0, parseFloat(els.advPct.value) || 0));
-
       const prodBdt = aed * fx;
       const cargoBdt = (weight / 1000) * cargo * fx;
       const totalCost = prodBdt + cargoBdt + pack;
 
-      let sellBdt = 0;
-      let marginPct = 0;
-
+      let sellBdt = 0, marginPct = 0;
       if (mode === 'forward') {
         marginPct = parseFloat(els.margin.value) || 0;
         sellBdt = Math.round((totalCost * (1 + marginPct / 100)) / 10) * 10;
@@ -379,11 +789,9 @@
         sellBdt = Math.max(0, parseFloat(els.targetSell.value) || 0);
         marginPct = totalCost > 0 ? ((sellBdt - totalCost) / totalCost) * 100 : 0;
       }
-
       const profit = sellBdt - totalCost;
       const advBdt = Math.round((sellBdt * (advPct / 100)) / 10) * 10;
       const codBdt = Math.max(0, sellBdt - advBdt);
-
       return { fx, aed, weight, cargo, pack, advPct, prodBdt, cargoBdt, totalCost, sellBdt, profit, marginPct, advBdt, codBdt };
     }
 
@@ -391,23 +799,18 @@
       const s = getCalcState();
       els.lblMargin.textContent = `${els.margin.value}%`;
       els.outSell.textContent = `${fmt.format(s.sellBdt)} ৳`;
-
-      const profitPrefix = s.profit >= 0 ? '+' : '';
-      els.outProfit.textContent = `${profitPrefix}${fmt.format(Math.round(s.profit))} ৳`;
+      els.outProfit.textContent = `${s.profit >= 0 ? '+' : ''}${fmt.format(Math.round(s.profit))} ৳`;
       els.outMarginPct.textContent = `${s.marginPct.toFixed(1)}% markup`;
-
       els.bkAed.textContent = s.aed;
       els.bkProd.textContent = `${fmt.format(Math.round(s.prodBdt))} ৳`;
       els.bkWt.textContent = (s.weight / 1000).toFixed(2);
       els.bkCargo.textContent = `${fmt.format(Math.round(s.cargoBdt))} ৳`;
       els.bkPack.textContent = `${fmt.format(Math.round(s.pack))} ৳`;
       els.bkTotal.textContent = `${fmt.format(Math.round(s.totalCost))} ৳`;
-
       els.lblAdvPct.textContent = s.advPct;
       els.outAdv.textContent = `${fmt.format(s.advBdt)} ৳`;
       els.outCod.textContent = `${fmt.format(s.codBdt)} ৳`;
 
-      // Loss Guard Banner
       if (s.profit < 0) {
         els.guardBanner.className = 'rounded-2xl p-4 border flex items-start gap-3 bg-rose-50 border-rose-200 text-rose-900';
         els.guardTitle.textContent = `LOSS ALERT! (${fmt.format(Math.round(s.profit))} ৳)`;
@@ -426,25 +829,32 @@
       }
     }
 
+    document.getElementById('btn-copy-quote').addEventListener('click', () => {
+      const s = getCalcState();
+      const prod = (els.name.value || '').trim() || 'Dubai Product';
+      const brand = brandCfg.brand || 'Kohnora';
+      const msg = `Assalamu Alaikum! ${brand}-te jogajog korar jonno dhonnobad.\n"${prod}" product-ti Dubai theke direct pre-order-e anano jabe (100% Original + Bill Proof).\n- Total Price: ${fmt.format(s.sellBdt)} BDT (+ Local Courier)\n- ${s.advPct}% Advance: ${fmt.format(s.advBdt)} BDT (bKash: ${brandCfg.bkash})\n- Remaining COD: ${fmt.format(s.codBdt)} BDT\n- Est. Delivery: 15-20 working days\nOrder confirm korte apnar Name, Phone o Delivery Address din.`;
+      copyText(msg, 'Price quote message copied!');
+    });
+
     function renderSavedList() {
       els.tbody.innerHTML = '';
-      if (savedItems.length === 0) {
-        els.emptyState.classList.remove('hidden');
-      } else {
-        els.emptyState.classList.add('hidden');
-      }
+      els.emptyState.classList.toggle('hidden', savedItems.length > 0);
+      els.ordPickSaved.innerHTML = '<option value="">-- Saved Product theke Auto-Fill Koro --</option>';
 
-      let totalWt = 0;
-      let totalProf = 0;
-
+      let totalWt = 0, totalProf = 0;
       savedItems.forEach(item => {
         totalWt += item.weight;
         totalProf += item.profit;
 
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.name} (${item.aed} AED → ${fmt.format(item.sell)} ৳)`;
+        els.ordPickSaved.appendChild(opt);
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/70 transition';
         const profColor = item.profit < 0 ? 'text-rose-600' : (item.profit < 250 ? 'text-amber-600' : 'text-emerald-700');
-
         tr.innerHTML = `
           <td class="py-3 pr-3 font-medium text-slate-900">${escapeHtml(item.name)}</td>
           <td class="py-3 px-3 text-slate-600 tabular">${item.aed} AED · ${item.weight}g</td>
@@ -454,8 +864,7 @@
           <td class="py-3 pl-3 text-right whitespace-nowrap">
             <button type="button" data-load="${item.id}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 mr-2">Edit</button>
             <button type="button" data-del="${item.id}" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Delete</button>
-          </td>
-        `;
+          </td>`;
         els.tbody.appendChild(tr);
       });
 
@@ -464,21 +873,11 @@
       els.sumProfit.textContent = `${totalProf >= 0 ? '+' : ''}${fmt.format(Math.round(totalProf))} ৳`;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
-
     function switchMode(newMode) {
       mode = newMode;
       const isFwd = mode === 'forward';
-      els.tabForward.className = isFwd
-        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition'
-        : 'px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-      els.tabReverse.className = !isFwd
-        ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition'
-        : 'px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      els.tabForward.className = isFwd ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition' : 'px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      els.tabReverse.className = !isFwd ? 'px-4 py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition' : 'px-4 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
       els.tabForward.setAttribute('aria-selected', isFwd ? 'true' : 'false');
       els.tabReverse.setAttribute('aria-selected', !isFwd ? 'true' : 'false');
       els.wrapForward.classList.toggle('hidden', !isFwd);
@@ -488,20 +887,11 @@
 
     els.tabForward.addEventListener('click', () => switchMode('forward'));
     els.tabReverse.addEventListener('click', () => switchMode('reverse'));
-
-    [els.fx, els.aed, els.weight, els.cargo, els.pack, els.advPct, els.margin, els.targetSell].forEach(el => {
-      el.addEventListener('input', renderCalc);
-    });
+    [els.fx, els.aed, els.weight, els.cargo, els.pack, els.advPct, els.margin, els.targetSell].forEach(el => el.addEventListener('input', renderCalc));
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-      els.name.value = '';
-      els.aed.value = 50;
-      els.weight.value = 250;
-      els.cargo.value = 30;
-      els.pack.value = 50;
-      els.advPct.value = 30;
-      els.margin.value = 35;
-      els.targetSell.value = 2700;
+      els.name.value = ''; els.aed.value = 50; els.weight.value = 250; els.cargo.value = 30;
+      els.pack.value = 50; els.advPct.value = 30; els.margin.value = 35; els.targetSell.value = 2700;
       renderCalc();
     });
 
@@ -509,19 +899,10 @@
       const s = getCalcState();
       const name = (els.name.value || '').trim() || `Item (${s.aed} AED)`;
       savedItems.unshift({
-        id: 'id_' + Date.now(),
-        name,
-        aed: s.aed,
-        weight: s.weight,
-        cargo: s.cargo,
-        pack: s.pack,
-        fx: s.fx,
-        cost: Math.round(s.totalCost),
-        sell: Math.round(s.sellBdt),
-        profit: Math.round(s.profit),
-        marginPct: Math.round(s.marginPct)
+        id: 'id_' + Date.now(), name, aed: s.aed, weight: s.weight, cargo: s.cargo, pack: s.pack, fx: s.fx,
+        cost: Math.round(s.totalCost), sell: Math.round(s.sellBdt), profit: Math.round(s.profit), marginPct: Math.round(s.marginPct)
       });
-      saveStorage();
+      saveJson(STORAGE_KEY, savedItems);
       renderSavedList();
       showToast(`"${name}" list-e save hoyeche!`);
     });
@@ -531,18 +912,14 @@
       const loadId = e.target.getAttribute('data-load');
       if (delId) {
         savedItems = savedItems.filter(x => x.id !== delId);
-        saveStorage();
+        saveJson(STORAGE_KEY, savedItems);
         renderSavedList();
         showToast('Item remove kora hoyeche');
       } else if (loadId) {
         const item = savedItems.find(x => x.id === loadId);
         if (item) {
-          els.name.value = item.name;
-          els.aed.value = item.aed;
-          els.weight.value = item.weight;
-          els.cargo.value = item.cargo;
-          els.pack.value = item.pack;
-          els.fx.value = item.fx || 34;
+          els.name.value = item.name; els.aed.value = item.aed; els.weight.value = item.weight;
+          els.cargo.value = item.cargo; els.pack.value = item.pack; els.fx.value = item.fx || 34;
           els.targetSell.value = item.sell;
           renderCalc();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -552,67 +929,442 @@
 
     document.getElementById('btn-clear-all').addEventListener('click', () => {
       savedItems = [];
-      saveStorage();
+      saveJson(STORAGE_KEY, savedItems);
       renderSavedList();
       showToast('Shob saved item clear kora hoyeche');
     });
 
     document.getElementById('btn-export').addEventListener('click', () => {
-      if (savedItems.length === 0) {
-        showToast('Export korar moto kono item nei');
-        return;
-      }
+      if (savedItems.length === 0) { showToast('Export korar moto kono item nei'); return; }
       const rows = [['Product', 'AED', 'Weight(g)', 'Cargo(AED/kg)', 'Packaging(BDT)', 'Cost(BDT)', 'SellingPrice(BDT)', 'NetProfit(BDT)']];
-      savedItems.forEach(i => {
-        rows.push([`"${i.name.replace(/"/g, '""')}"`, i.aed, i.weight, i.cargo, i.pack, i.cost, i.sell, i.profit]);
-      });
-      const csv = rows.map(r => r.join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      savedItems.forEach(i => rows.push([`"${i.name.replace(/"/g, '""')}"`, i.aed, i.weight, i.cargo, i.pack, i.cost, i.sell, i.profit]));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = 'dubai_bd_margin_list.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = 'kohnora_margin_list.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('CSV download shuru hoyeche!');
     });
 
+    // ==================== ORDERS & DIGITAL CARD ====================
+    els.ordPickSaved.addEventListener('change', () => {
+      const item = savedItems.find(x => x.id === els.ordPickSaved.value);
+      if (!item) return;
+      els.ordProd.value = item.name;
+      els.ordAed.value = item.aed;
+      els.ordSell.value = item.sell;
+      els.ordAdv.value = Math.round((item.sell * 0.3) / 10) * 10;
+    });
+
+    els.ordSell.addEventListener('input', () => {
+      const sell = parseFloat(els.ordSell.value) || 0;
+      els.ordAdv.value = Math.round((sell * 0.3) / 10) * 10;
+    });
+
+    [els.cfgBrand, els.cfgBkash, els.cfgWa].forEach(el => {
+      el.addEventListener('input', () => {
+        brandCfg = { brand: els.cfgBrand.value || 'KOHNORA', bkash: els.cfgBkash.value, wa: els.cfgWa.value };
+        saveJson(CONFIG_KEY, brandCfg);
+      });
+    });
+
+    els.orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sell = parseFloat(els.ordSell.value) || 0;
+      const adv = parseFloat(els.ordAdv.value) || 0;
+      const cod = Math.max(0, sell - adv);
+      const num = 1001 + orders.length;
+      const newOrd = {
+        id: 'KHN-' + num,
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        cust: els.ordCust.value.trim(),
+        phone: els.ordPhone.value.trim(),
+        addr: els.ordAddr.value.trim(),
+        prod: els.ordProd.value.trim(),
+        aed: parseFloat(els.ordAed.value) || 0,
+        sell, adv, cod,
+        trx: (els.ordTrx.value || '').trim().toUpperCase(),
+        last4: (els.ordLast4.value || '').trim(),
+        status: els.ordStatus.value
+      };
+      orders.unshift(newOrd);
+      saveJson(ORDERS_KEY, orders);
+      renderOrders();
+      els.orderForm.reset();
+      els.ordAed.value = 65; els.ordSell.value = 3670; els.ordAdv.value = 1100;
+      showToast(`Order ${newOrd.id} saved!`);
+      openDigitalCard(newOrd);
+    });
+
+    function statusBadge(st) {
+      const map = {
+        'Pending Verify': 'bg-amber-100 text-amber-800',
+        'Confirmed': 'bg-emerald-100 text-emerald-800',
+        'Bought in Dubai': 'bg-sky-100 text-sky-800',
+        'In Cargo': 'bg-indigo-100 text-indigo-800',
+        'Delivered': 'bg-slate-200 text-slate-800'
+      };
+      return map[st] || 'bg-slate-100 text-slate-700';
+    }
+
+    function renderOrders() {
+      els.ordersTbody.innerHTML = '';
+      els.ordersEmpty.classList.toggle('hidden', orders.length > 0);
+      els.badgeOrders.textContent = orders.length;
+
+      let pendingCnt = 0, totalAdv = 0, totalCod = 0;
+      orders.forEach(o => {
+        if (o.status === 'Pending Verify') pendingCnt++;
+        if (o.status !== 'Pending Verify') totalAdv += o.adv;
+        if (o.status !== 'Delivered') totalCod += o.cod;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+        tr.innerHTML = `
+          <td class="py-3 pr-3">
+            <div class="font-bold text-slate-900">${escapeHtml(o.id)}</div>
+            <div class="text-slate-700">${escapeHtml(o.cust)}</div>
+            <div class="text-[11px] text-slate-400 tabular">${escapeHtml(o.phone)}</div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-medium text-slate-900">${escapeHtml(o.prod)}</div>
+            <div class="text-[11px] text-slate-500 tabular">${o.aed} AED · ${fmt.format(o.sell)} ৳</div>
+          </td>
+          <td class="py-3 px-3 tabular">
+            <div class="text-emerald-700 font-semibold">Adv: ${fmt.format(o.adv)} ৳</div>
+            <div class="text-indigo-700 text-[11px]">COD: ${fmt.format(o.cod)} ৳</div>
+          </td>
+          <td class="py-3 px-3 text-xs tabular">
+            <div>${o.trx ? escapeHtml(o.trx) : '<span class="text-slate-400">No TrxID</span>'}</div>
+            <div class="text-[11px] text-slate-400">${o.last4 ? 'End: ' + escapeHtml(o.last4) : ''}</div>
+          </td>
+          <td class="py-3 px-3">
+            <select data-st="${o.id}" class="text-[11px] font-semibold rounded-full px-2 py-0.5 border-0 ${statusBadge(o.status)}">
+              <option value="Pending Verify" ${o.status === 'Pending Verify' ? 'selected' : ''}>Pending Verify</option>
+              <option value="Confirmed" ${o.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option value="Bought in Dubai" ${o.status === 'Bought in Dubai' ? 'selected' : ''}>Bought in Dubai</option>
+              <option value="In Cargo" ${o.status === 'In Cargo' ? 'selected' : ''}>In Cargo</option>
+              <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+            </select>
+          </td>
+          <td class="py-3 pl-3 text-right whitespace-nowrap space-x-1">
+            ${o.status === 'Pending Verify' ? `<button type="button" data-verify="${o.id}" class="px-2 py-1 bg-emerald-700 text-white rounded-md text-[11px] font-semibold">Verify</button>` : ''}
+            <button type="button" data-msg="${o.id}" class="px-2 py-1 bg-indigo-600 text-white rounded-md text-[11px] font-semibold">Msg</button>
+            <button type="button" data-card="${o.id}" class="px-2 py-1 bg-slate-900 text-white rounded-md text-[11px] font-semibold">Card</button>
+            <button type="button" data-del-ord="${o.id}" class="text-rose-600 hover:text-rose-800 text-[11px] font-semibold">Del</button>
+          </td>`;
+        els.ordersTbody.appendChild(tr);
+      });
+
+      els.ordKpiCount.textContent = orders.length;
+      els.ordKpiPending.textContent = pendingCnt;
+      els.ordKpiAdv.textContent = `${fmt.format(totalAdv)} ৳`;
+      els.ordKpiCod.textContent = `${fmt.format(totalCod)} ৳`;
+    }
+
+    els.ordersTbody.addEventListener('change', (e) => {
+      const stId = e.target.getAttribute('data-st');
+      if (!stId) return;
+      const ord = orders.find(x => x.id === stId);
+      if (ord) {
+        ord.status = e.target.value;
+        saveJson(ORDERS_KEY, orders);
+        renderOrders();
+        showToast(`${ord.id} → ${ord.status}`);
+      }
+    });
+
+    els.ordersTbody.addEventListener('click', (e) => {
+      const verifyId = e.target.getAttribute('data-verify');
+      const cardId = e.target.getAttribute('data-card');
+      const msgId = e.target.getAttribute('data-msg');
+      const delId = e.target.getAttribute('data-del-ord');
+      if (verifyId) {
+        const ord = orders.find(x => x.id === verifyId);
+        if (ord) {
+          ord.status = 'Confirmed';
+          saveJson(ORDERS_KEY, orders);
+          renderOrders();
+          showToast(`${ord.id} Verified & Confirmed!`);
+          openDigitalCard(ord);
+        }
+      } else if (msgId) {
+        const ord = orders.find(x => x.id === msgId);
+        if (ord) {
+          const text = ord.status === 'Pending Verify'
+            ? `Dhonnobad ${ord.cust}! Apnar ${ord.id} (${ord.prod}) confirm korte ${fmt.format(ord.adv)} BDT advance amader bKash (${brandCfg.bkash})-e Send Money korun (baki ${fmt.format(ord.cod)} BDT COD). Taka pathiye TrxID ar last 4 digit din.`
+            : `Apnar advance verified hoyeche ${ord.cust}! Order ID: ${ord.id} (${ord.prod}). Advance: ${fmt.format(ord.adv)} BDT, Remaining COD: ${fmt.format(ord.cod)} BDT. Est. Delivery: 15-20 days. ${brandCfg.brand}-r sathe thakar jonno dhonnobad!`;
+          copyText(text, `Message for ${ord.id} copied!`);
+        }
+      } else if (cardId) {
+        const ord = orders.find(x => x.id === cardId);
+        if (ord) openDigitalCard(ord);
+      } else if (delId) {
+        orders = orders.filter(x => x.id !== delId);
+        saveJson(ORDERS_KEY, orders);
+        renderOrders();
+        showToast('Order deleted');
+      }
+    });
+
+    function openDigitalCard(ord) {
+      const canvas = els.cardCanvas;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#043927'); grad.addColorStop(1, '#065f46');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 3; ctx.strokeRect(18, 18, W - 36, H - 36);
+
+      ctx.fillStyle = '#d4af37'; ctx.font = '700 34px Inter, sans-serif';
+      ctx.fillText((brandCfg.brand || 'KOHNORA').toUpperCase(), 48, 76);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '500 15px Inter, sans-serif';
+      ctx.fillText('DIRECT FROM DUBAI TO BANGLADESH  •  100% AUTHENTIC', 48, 102);
+
+      ctx.fillStyle = 'rgba(212, 175, 55, 0.16)'; ctx.fillRect(W - 260, 44, 212, 54);
+      ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.5; ctx.strokeRect(W - 260, 44, 212, 54);
+      ctx.fillStyle = '#fef3c7'; ctx.font = '700 20px Inter, sans-serif'; ctx.fillText(ord.id, W - 242, 74);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '400 12px Inter, sans-serif'; ctx.fillText(ord.date, W - 242, 91);
+
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(44, 128, W - 88, 326, 16); ctx.fill();
+
+      const isConfirmed = ord.status !== 'Pending Verify';
+      ctx.fillStyle = isConfirmed ? '#dcfce7' : '#fef3c7';
+      ctx.beginPath(); ctx.roundRect(W - 250, 148, 178, 34, 17); ctx.fill();
+      ctx.fillStyle = isConfirmed ? '#166534' : '#92400e';
+      ctx.font = '700 13px Inter, sans-serif';
+      ctx.fillText(isConfirmed ? 'PRE-ORDER CONFIRMED' : 'PENDING VERIFICATION', W - 234, 170);
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 13px Inter, sans-serif'; ctx.fillText('CUSTOMER', 72, 164);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 22px Inter, sans-serif'; ctx.fillText(ord.cust, 72, 192);
+      ctx.fillStyle = '#475569'; ctx.font = '500 15px Inter, sans-serif';
+      ctx.fillText(`${ord.phone}  |  ${ord.addr.slice(0, 46)}`, 72, 216);
+
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(72, 236); ctx.lineTo(W - 72, 236); ctx.stroke();
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 13px Inter, sans-serif'; ctx.fillText('ORDERED ITEM (DUBAI SOURCING)', 72, 264);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 23px Inter, sans-serif'; ctx.fillText(ord.prod.slice(0, 48), 72, 294);
+
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(72, 322, 235, 104, 12); ctx.fill();
+      ctx.fillStyle = '#ecfdf5'; ctx.beginPath(); ctx.roundRect(326, 322, 250, 104, 12); ctx.fill();
+      ctx.fillStyle = '#eef2ff'; ctx.beginPath(); ctx.roundRect(595, 322, 233, 104, 12); ctx.fill();
+
+      ctx.fillStyle = '#64748b'; ctx.font = '600 12px Inter, sans-serif'; ctx.fillText('TOTAL PRICE', 90, 350);
+      ctx.fillStyle = '#0f172a'; ctx.font = '700 26px Inter, sans-serif'; ctx.fillText(`${fmt.format(ord.sell)} BDT`, 90, 386);
+      ctx.fillStyle = '#64748b'; ctx.font = '400 12px Inter, sans-serif'; ctx.fillText('+ Local Courier Charge', 90, 408);
+
+      ctx.fillStyle = '#047857'; ctx.font = '600 12px Inter, sans-serif'; ctx.fillText('ADVANCE PAID (bKash)', 344, 350);
+      ctx.fillStyle = '#064e3b'; ctx.font = '700 26px Inter, sans-serif'; ctx.fillText(`${fmt.format(ord.adv)} BDT`, 344, 386);
+      ctx.fillStyle = '#047857'; ctx.font = '500 12px Inter, sans-serif';
+      ctx.fillText(ord.trx ? `TrxID: ${ord.trx}` : 'Manual Confirmation', 344, 408);
+
+      ctx.fillStyle = '#4338ca'; ctx.font = '600 12px Inter, sans-serif'; ctx.fillText('COD DUE ON DELIVERY', 613, 350);
+      ctx.fillStyle = '#1e1b4b'; ctx.font = '700 26px Inter, sans-serif'; ctx.fillText(`${fmt.format(ord.cod)} BDT`, 613, 386);
+      ctx.fillStyle = '#4338ca'; ctx.font = '400 12px Inter, sans-serif'; ctx.fillText('Est. Delivery: 15-20 Days', 613, 408);
+
+      ctx.fillStyle = '#fef3c7'; ctx.font = '600 14px Inter, sans-serif';
+      ctx.fillText(`100% Original & Bill Proof  •  bKash: ${brandCfg.bkash}  •  WhatsApp: ${brandCfg.wa}`, 48, 502);
+      els.cardModal.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-close-card').addEventListener('click', () => els.cardModal.classList.add('hidden'));
+    els.cardModal.addEventListener('click', (e) => { if (e.target === els.cardModal) els.cardModal.classList.add('hidden'); });
+    document.getElementById('btn-download-card').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'kohnora_order_card.png';
+      link.href = els.cardCanvas.toDataURL('image/png');
+      link.click();
+      showToast('Digital Card PNG downloaded!');
+    });
+
+    // ==================== DUBAI SHOPPING & COURIER ====================
+    function renderDubaiView() {
+      const toBuy = orders.filter(o => o.status === 'Confirmed');
+      els.shopList.innerHTML = '';
+      els.shopEmpty.classList.toggle('hidden', toBuy.length > 0);
+      let totalAed = 0;
+
+      toBuy.forEach(o => {
+        totalAed += o.aed;
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl';
+        div.innerHTML = `
+          <div>
+            <div class="text-sm font-semibold text-slate-900">${escapeHtml(o.prod)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(o.id)} · For ${escapeHtml(o.cust)} · <span class="font-semibold text-emerald-700">${o.aed} AED</span></div>
+          </div>
+          <button type="button" data-bought="${o.id}" class="px-3 py-1.5 bg-emerald-800 text-white text-xs font-semibold rounded-lg">Mark Bought</button>`;
+        els.shopList.appendChild(div);
+      });
+      els.shopTotalAed.textContent = `${fmt.format(totalAed)} AED`;
+
+      const readyForBd = orders.filter(o => o.status === 'Bought in Dubai' || o.status === 'In Cargo' || o.status === 'Confirmed');
+      els.courierText.value = readyForBd.length === 0
+        ? 'Kono active parcel nei.'
+        : readyForBd.map((o, idx) =>
+            `${idx + 1}. [${o.id}] ${o.cust} | ${o.phone}\n   Addr: ${o.addr}\n   Item: ${o.prod}\n   COD: ${o.cod} BDT (+ Courier)`
+          ).join('\n\n');
+    }
+
+    els.shopList.addEventListener('click', (e) => {
+      const id = e.target.getAttribute('data-bought');
+      if (!id) return;
+      const ord = orders.find(x => x.id === id);
+      if (ord) {
+        ord.status = 'Bought in Dubai';
+        saveJson(ORDERS_KEY, orders);
+        renderOrders();
+        renderDubaiView();
+        showToast(`${ord.prod} marked as Bought!`);
+      }
+    });
+
+    document.getElementById('btn-copy-courier').addEventListener('click', () => {
+      copyText(els.courierText.value, 'Courier list copied!');
+    });
+
+    // ==================== ACCOUNTS & P&L LEDGER ====================
+    function renderAccounts() {
+      const fx = Math.max(1, parseFloat(els.fx.value) || 34);
+      els.accFxLbl.textContent = fx.toFixed(1);
+
+      let orderSales = 0, orderBuyBdt = 0, cashCollected = 0;
+      orders.forEach(o => {
+        if (o.status !== 'Pending Verify') {
+          orderSales += o.sell;
+          orderBuyBdt += (o.aed * fx);
+          cashCollected += o.adv;
+          if (o.status === 'Delivered') cashCollected += o.cod;
+        }
+      });
+
+      let extraIn = 0, ledgerOut = 0;
+      els.ledgerTbody.innerHTML = '';
+      els.ledgerEmpty.classList.toggle('hidden', ledger.length > 0);
+
+      ledger.forEach(tx => {
+        const bdtVal = tx.curr === 'AED' ? tx.amt * fx : tx.amt;
+        const isPlus = tx.cat === 'ExtraSale';
+        if (isPlus) extraIn += bdtVal; else ledgerOut += bdtVal;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition';
+        tr.innerHTML = `
+          <td class="py-3 pr-3">
+            <div class="font-medium text-slate-900">${escapeHtml(tx.desc)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(tx.date)}</div>
+          </td>
+          <td class="py-3 px-3 text-xs font-semibold text-slate-600">${escapeHtml(tx.cat)}</td>
+          <td class="py-3 px-3 tabular text-slate-700">${tx.amt} ${tx.curr}</td>
+          <td class="py-3 px-3 tabular font-bold ${isPlus ? 'text-emerald-700' : 'text-rose-600'}">${isPlus ? '+' : '-'}${fmt.format(Math.round(bdtVal))} ৳</td>
+          <td class="py-3 pl-3 text-right">
+            <button type="button" data-del-led="${tx.id}" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Del</button>
+          </td>`;
+        els.ledgerTbody.appendChild(tr);
+      });
+
+      const totalSales = orderSales + extraIn;
+      const totalOut = (ledger.some(x => x.cat === 'Buying') ? 0 : orderBuyBdt) + ledgerOut;
+      const net = totalSales - totalOut;
+
+      els.accSales.textContent = `${fmt.format(Math.round(totalSales))} ৳`;
+      els.accCost.textContent = `${fmt.format(Math.round(totalOut))} ৳`;
+      els.accNet.textContent = `${net >= 0 ? '+' : ''}${fmt.format(Math.round(net))} ৳`;
+      els.accNet.className = net >= 0 ? 'text-xl font-bold text-emerald-800 tabular mt-1' : 'text-xl font-bold text-rose-600 tabular mt-1';
+      els.accCash.textContent = `${fmt.format(Math.round(cashCollected + extraIn))} ৳`;
+    }
+
+    els.ledgerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ledger.unshift({
+        id: 'led_' + Date.now(),
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
+        desc: els.ledDesc.value.trim(),
+        cat: els.ledCat.value,
+        curr: els.ledCurr.value,
+        amt: parseFloat(els.ledAmt.value) || 0
+      });
+      saveJson(LEDGER_KEY, ledger);
+      els.ledgerForm.reset();
+      renderAccounts();
+      showToast('Ledger entry saved!');
+    });
+
+    els.ledgerTbody.addEventListener('click', (e) => {
+      const id = e.target.getAttribute('data-del-led');
+      if (!id) return;
+      ledger = ledger.filter(x => x.id !== id);
+      saveJson(LEDGER_KEY, ledger);
+      renderAccounts();
+      showToast('Entry deleted');
+    });
+
+    // ==================== BACKUP & RESTORE ====================
+    document.getElementById('btn-backup-json').addEventListener('click', () => {
+      const payload = { version: 1, exportedAt: new Date().toISOString(), savedItems, orders, ledger, brandCfg };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'kohnora_backup.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Full backup downloaded!');
+    });
+
+    document.getElementById('in-restore-json').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.savedItems)) { savedItems = data.savedItems; saveJson(STORAGE_KEY, savedItems); }
+          if (Array.isArray(data.orders)) { orders = data.orders; saveJson(ORDERS_KEY, orders); }
+          if (Array.isArray(data.ledger)) { ledger = data.ledger; saveJson(LEDGER_KEY, ledger); }
+          if (data.brandCfg) { brandCfg = data.brandCfg; saveJson(CONFIG_KEY, brandCfg); }
+          renderSavedList(); renderOrders(); renderAccounts();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Install PWA
     let deferredPrompt = null;
     const btnInstall = document.getElementById('btn-install-app');
     const installModal = document.getElementById('install-modal');
-    const btnCloseInstall = document.getElementById('btn-close-install');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
     btnInstall.addEventListener('click', async () => {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          showToast('App install hocche!');
-        }
+        if (choice && choice.outcome === 'accepted') showToast('App install hocche!');
         deferredPrompt = null;
       } else {
         installModal.classList.remove('hidden');
       }
     });
+    document.getElementById('btn-close-install').addEventListener('click', () => installModal.classList.add('hidden'));
+    installModal.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.add('hidden'); });
 
-    btnCloseInstall.addEventListener('click', () => {
-      installModal.classList.add('hidden');
-    });
+    // Init
+    savedItems = loadJson(STORAGE_KEY, DEFAULT_ITEMS.slice());
+    orders = loadJson(ORDERS_KEY, []);
+    ledger = loadJson(LEDGER_KEY, []);
+    brandCfg = loadJson(CONFIG_KEY, brandCfg);
+    els.cfgBrand.value = brandCfg.brand || 'KOHNORA';
+    els.cfgBkash.value = brandCfg.bkash || '017XXXXXXXX';
+    els.cfgWa.value = brandCfg.wa || '+971 5X XXX XXXX';
 
-    installModal.addEventListener('click', (e) => {
-      if (e.target === installModal) installModal.classList.add('hidden');
-    });
-
-    savedItems = loadStorage();
     renderCalc();
     renderSavedList();
+    renderOrders();
+    renderAccounts();
     if (window.lucide) lucide.createIcons();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

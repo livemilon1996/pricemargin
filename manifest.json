@@ -1,13 +1,13 @@
 {
-  "name": "Dubai-to-BD Profit Margin & Loss Guard",
-  "short_name": "MarginGuard",
-  "description": "Pre-order landed cost, profit margin, and 30% advance calculator for Dubai to Bangladesh business.",
+  "name": "Kohnora Ops — Margin, Orders & Digital Card",
+  "short_name": "Kohnora Ops",
+  "description": "Profit margin, order entry, bKash TrxID verification, and Digital Order Card for Kohnora.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f8fafc",
-  "theme_color": "#059669",
+  "theme_color": "#064e3b",
   "icons": [
     {
       "src": "icon.svg",
