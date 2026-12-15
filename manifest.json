@@ -1,0 +1,19 @@
+{
+  "name": "Dubai-to-BD Profit Margin & Loss Guard",
+  "short_name": "MarginGuard",
+  "description": "Pre-order landed cost, profit margin, and 30% advance calculator for Dubai to Bangladesh business.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
